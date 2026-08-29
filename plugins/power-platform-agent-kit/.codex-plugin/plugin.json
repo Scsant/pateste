@@ -1,0 +1,21 @@
+{
+  "name": "power-platform-agent-kit",
+  "version": "0.1.0",
+  "description": "Curated enterprise overlay for Power Platform agent workflows, prerequisites, PAC guardrails, Canvas Apps, and cross-host setup.",
+  "author": {
+    "name": "Power Platform Skills maintainers",
+    "url": "https://github.com/microsoft/power-platform-skills/"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Power Platform Agent Kit",
+    "shortDescription": "Curated Power Platform workflows for enterprise agent use.",
+    "longDescription": "Power Platform Agent Kit coordinates the existing Power Platform plugins with enterprise-safe prerequisite checks, PAC guardrails, Canvas App workflows, and setup notes for Codex, Claude, Cursor, and GitHub Copilot.",
+    "developerName": "Power Platform Skills maintainers",
+    "category": "Productivity",
+    "capabilities": [
+      "skills"
+    ],
+    "defaultPrompt": "Help me start a safe Power Platform agent session."
+  }
+}

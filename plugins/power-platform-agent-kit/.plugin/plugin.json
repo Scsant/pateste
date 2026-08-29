@@ -1,0 +1,20 @@
+{
+  "name": "power-platform-agent-kit",
+  "version": "0.1.0",
+  "description": "Curated enterprise overlay for Power Platform agent workflows, prerequisites, PAC guardrails, Canvas Apps, and cross-host setup.",
+  "author": {
+    "name": "Power Platform Skills maintainers",
+    "url": "https://github.com/microsoft/power-platform-skills/"
+  },
+  "homepage": "https://github.com/microsoft/power-platform-skills/",
+  "repository": "https://github.com/microsoft/power-platform-skills/",
+  "license": "MIT",
+  "keywords": [
+    "power-platform",
+    "enterprise",
+    "agents",
+    "pac",
+    "canvas-apps",
+    "mcp"
+  ]
+}

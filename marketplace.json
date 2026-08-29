@@ -39,6 +39,10 @@
         {
             "name": "power-automate",
             "source": "./plugins/power-automate"
+        },
+        {
+            "name": "power-platform-agent-kit",
+            "source": "./plugins/power-platform-agent-kit"
         }
     ]
 }

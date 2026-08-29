@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "canvas-authoring": {
+      "type": "stdio",
+      "command": "dnx",
+      "args": [
+        "Microsoft.PowerApps.CanvasAuthoring.McpServer",
+        "--yes",
+        "--prerelease"
+      ]
+    },
+    "flowagent": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "-e",
+        "const p=require('node:path'),fs=require('node:fs');const r=process.env.PLUGIN_ROOT||process.env.CLAUDE_PLUGIN_ROOT||process.env.CURSOR_WORKSPACE_ROOT||process.cwd();const mjs=p.resolve(r,'plugins','power-automate','server','mcp.mjs');if(!fs.existsSync(mjs)){console.error('FlowAgent MCP not found at '+mjs);process.exit(1);}(async()=>{try{await import(require('node:url').pathToFileURL(mjs).href)}catch(e){console.error(e);process.exit(1)}})();"
+      ],
+      "env": {
+        "CURSOR_WORKSPACE_ROOT": "${workspaceFolder}"
+      }
+    },
+    "microsoft-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    }
+  }
+}

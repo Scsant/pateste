@@ -52,6 +52,7 @@ If you prefer to install manually, run these commands inside a Claude Code or Gi
     /plugin install power-apps-mobile-extension@power-platform-skills
     /plugin install canvas-apps@power-platform-skills
     /plugin install power-automate@power-platform-skills
+    /plugin install power-platform-agent-kit@power-platform-skills
     ```
 
 ## Available Plugins
@@ -109,6 +110,12 @@ Build, edit, run, and debug Power Automate cloud flows via the FlowAgent MCP ser
 
 **Stack**: Node.js 18+, Azure CLI (`az login`), self-contained MCP bundle
 
+### [Power Platform Agent Kit](plugins/power-platform-agent-kit/README.md) (`plugins/power-platform-agent-kit`)
+
+Curated enterprise overlay for Power Platform agent workflows, prerequisite checks, PAC guardrails, Canvas Apps, and cross-host setup.
+
+**Stack**: Skills, lightweight Node.js prerequisite checks, Cursor rules, and profile-based routing to the existing Power Platform plugins
+
 ## Local Development
 
 To develop and test plugins locally, follow these steps:
@@ -125,6 +132,7 @@ To develop and test plugins locally, follow these steps:
     claude --plugin-dir /path/to/power-platform-skills/plugins/power-apps-mobile-extension
     claude --plugin-dir /path/to/power-platform-skills/plugins/canvas-apps
     claude --plugin-dir /path/to/power-platform-skills/plugins/power-automate
+    claude --plugin-dir /path/to/power-platform-skills/plugins/power-platform-agent-kit
     ```
 
 ## Running Without Interruption
@@ -197,6 +205,10 @@ power-platform-skills/
 │   └── marketplace.json
 ├── .claude/
 │   └── settings.json         # Auto-allowed tools (pac, node, dotnet, etc.)
+├── .cursor/
+│   ├── mcp.json              # Project-scoped MCP server configuration for Cursor
+│   └── rules/                # Cursor project rules
+├── docs/                     # Enterprise rollout and workflow guidance
 ├── plugins/
 │   ├── power-pages/          # Power Pages plugin
 │   │   ├── .plugin/
@@ -241,10 +253,17 @@ power-platform-skills/
 │   │   │   └── plugin.json
 │   │   ├── shared/
 │   │   └── skills/
-│   └── canvas-apps/          # Canvas Apps plugin
+│   ├── canvas-apps/          # Canvas Apps plugin
+│   │   ├── .plugin/
+│   │   │   └── plugin.json
+│   │   ├── references/       # Technical + design guides
+│   │   └── skills/
+│   └── power-platform-agent-kit/ # Enterprise overlay for curated team workflows
+│       ├── .codex-plugin/
 │       ├── .plugin/
-│       │   └── plugin.json
-│       ├── references/       # Technical + design guides
+│       ├── .claude-plugin/
+│       ├── references/
+│       ├── scripts/
 │       └── skills/
 ├── AGENTS.md                 # Development guidelines
 └── README.md

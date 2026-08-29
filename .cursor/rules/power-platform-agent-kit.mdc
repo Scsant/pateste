@@ -1,0 +1,23 @@
+---
+description: Power Platform enterprise agent workflow rules for this repository.
+globs:
+  - "plugins/**"
+  - "docs/**"
+alwaysApply: false
+---
+
+# Power Platform Agent Kit Rules
+
+- Start Power Platform work by identifying the owning plugin: Canvas Apps,
+  Power Automate, Power Pages, Code Apps, Model Apps, or MCP Apps.
+- Prefer MCP tools over shell commands when the plugin exposes an MCP server.
+- Use development or sandbox environments by default.
+- Never commit real tenant ids, environment URLs, subscription ids, user names,
+  tokens, or raw CLI transcripts that expose them.
+- For Canvas Apps, keep Power Apps Studio open, connect Canvas Authoring MCP,
+  sync before reading YAML, compile after edits, and never edit
+  `_EditorState.pa.yaml`.
+- For PAC workflows, inspect first, write second, and require explicit
+  confirmation before production, destructive, import, publish, or overwrite
+  actions.
+

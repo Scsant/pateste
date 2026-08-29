@@ -59,8 +59,12 @@ power-platform-skills/
 ├── marketplace.json          # Open Plugins marketplace manifest (lists all available plugins)
 ├── .claude-plugin/           # Legacy manifest mirrors for existing subscriptions
 │   └── marketplace.json
+├── .cursor/                  # Cursor rules and project-scoped MCP examples
+├── docs/                     # Enterprise rollout and workflow guidance
 ├── plugins/                  # Directory containing individual plugins
 │   └── <plugin-name>/        # Individual plugin (e.g., power-pages)
+│       ├── .codex-plugin/
+│       │   └── plugin.json   # Codex/ChatGPT plugin manifest when present
 │       ├── .plugin/
 │       │   └── plugin.json   # Plugin manifest
 │       ├── .claude-plugin/
